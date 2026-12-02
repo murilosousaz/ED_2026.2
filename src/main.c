@@ -93,15 +93,21 @@ int main(void) {
                            fila_contem(&atv->espera, m)) {
                     printf("ERRO ALUNO_DUPLICADO\n");
                 } else if (atv->qtdInscritos < atv->capacidade) {
-                    lista_inserir_fim(&atv->inscritos, m, tok[3]);
-                    atv->qtdInscritos++;
-                    historico_registrar(&hist, "INSCRICAO", a, m);
-                    printf("OK INSCRITO %d %d\n", a, m);
+                    if (!lista_inserir_fim(&atv->inscritos, m, tok[3])) {
+                        printf("ERRO MEMORIA\n"); 
+                    } else {
+                        atv->qtdInscritos++;
+                        historico_registrar(&hist, "INSCRICAO", a, m);
+                        printf("OK INSCRITO %d %d\n", a, m);
+                    }
                 } else {
-                    fila_enfileirar(&atv->espera, m, tok[3]);
-                    atv->qtdEspera++;
-                    historico_registrar(&hist, "ENTRADA_ESPERA", a, m);
-                    printf("OK ESPERA %d %d %d\n", a, m, atv->qtdEspera);
+                    if (!fila_enfileirar(&atv->espera, m, tok[3])) {
+                        printf("ERRO MEMORIA\n");
+                    } else {
+                        atv->qtdEspera++;
+                        historico_registrar(&hist, "ENTRADA_ESPERA", a, m);
+                        printf("OK ESPERA %d %d %d\n", a, m, atv->qtdEspera);
+                    }
                 }
             }
         } else if (strcmp(tok[0], "CANCELAR") == 0) {
