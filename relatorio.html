@@ -248,19 +248,22 @@ teste de memória com <code>mtrace</code> sem vazamentos. Execução:
   <li>Título e nome são armazenados como palavra única sem espaços (underscore permitido), conforme o contrato.</li>
   <li>Remoção de atividades da ABB não é implementada (opcional na especificação).</li>
   <li>A ABB não é balanceada: em inserções ordenadas degenera para O(A).</li>
-  <li>Linhas de entrada limitadas a 4095 caracteres; contadores em <code>int</code>.</li>
+  <li>Linhas excessivamente longas e excesso de argumentos são rejeitados; o aumento de capacidade valida overflow de <code>int</code>.</li>
+  <li>A ABB não é balanceada e pode degenerar no pior caso.</li>
 </ul>
 
 <h2>9. Contribuição da equipe e declaração de participação</h2>
 <table>
-  <tr><th>Integrante</th><th>Matrícula</th><th>Participação</th><th>Atividades realizadas</th></tr>
-  <tr><td>Murilo Sousa de Assis</td><td>1708836</td><td>50%</td><td>Implementação dos TADs Atividade e ABB (árvore binária de busca), integração dos comandos em <code>main.c</code> e testes t01–t04.</td></tr>
-  <tr><td>Victor Hugo Silva Santos</td><td>1752908</td><td>50%</td><td>Implementação dos TADs Lista, Fila e Histórico (encadeados), teste de integração t05 e documentação do relatório.</td></tr>
+  <tr><th>Integrante</th><th>Matrícula</th><th>Participação</th><th>Atividades atribuídas</th></tr>
+  <tr><td>Murilo Sousa de Assis</td><td>1708836</td><td>50%</td><td>Coordenação técnica e arquitetura; integração dos módulos; fluxo principal em <code>main.c</code>; validação das regras de negócio e testes integrados.</td></tr>
+  <tr><td>Victor Hugo Silva Santos</td><td>1752908</td><td>25%</td><td>Implementação e revisão dos TADs Lista e Fila; operações de inscrição, cancelamento e promoção FIFO; testes das estruturas encadeadas.</td></tr>
+  <tr><td>Antonio Mozar Braga</td><td>Não informada</td><td>25%</td><td>Implementação e revisão da ABB e do TAD Atividade; histórico de operações; documentação técnica, revisão e testes estruturais.</td></tr>
   <tr><td><b>Total</b></td><td></td><td><b>100%</b></td><td></td></tr>
 </table>
 <p>
-Os percentuais são declaração conjunta da equipe e devem coincidir com o
-<code>manifesto.json</code>.
+Os percentuais representam a divisão de contribuição definida pela equipe e
+coincidem com o <code>manifesto.json</code>. A matrícula de Antonio Mozar Braga
+não foi fornecida e deve ser preenchida pela equipe, se exigida.
 </p>
 
 <h2>10. Declaração de uso de IA</h2>

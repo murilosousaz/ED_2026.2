@@ -1,10 +1,38 @@
 {
-    "versao": "UECE-ED-2026.2-EVENTOS-V2",
-    "integrantes": [
-        {"nome": "Murilo Sousa de Assis", "matricula": "1708836", "participacao_percentual": 50},
-        {"nome": "Victor Hugo Silva Santos", "matricula": "1752908", "participacao_percentual": 50}
-    ],
-    "linguagem": "C11",
-    "compilar": "make",
-    "executar": "./bin/eventos"
+  "versao": "UECE-ED-2026.2-EVENTOS-V3",
+  "integrantes": [
+    {
+      "nome": "Murilo Sousa de Assis",
+      "matricula": "1708836",
+      "participacao_percentual": 50,
+      "atribuicoes": [
+        "Coordenação técnica e arquitetura geral",
+        "Integração dos módulos e implementação do fluxo principal em main.c",
+        "Validação de comandos, regras de negócio e testes integrados"
+      ]
+    },
+    {
+      "nome": "Victor Hugo Silva Santos",
+      "matricula": "1752908",
+      "participacao_percentual": 25,
+      "atribuicoes": [
+        "Implementação e revisão dos TADs Lista e Fila",
+        "Gerenciamento de inscrições, cancelamentos e ordem FIFO",
+        "Testes de integridade das estruturas encadeadas"
+      ]
+    },
+    {
+      "nome": "Antonio Mozar Braga",
+      "matricula": "",
+      "participacao_percentual": 25,
+      "atribuicoes": [
+        "Implementação e revisão da Árvore Binária de Busca e do TAD Atividade",
+        "Implementação do histórico de operações",
+        "Documentação técnica, revisão e testes de estrutura"
+      ]
+    }
+  ],
+  "linguagem": "C11",
+  "compilar": "make",
+  "executar": "./bin/eventos"
 }

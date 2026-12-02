@@ -12,6 +12,7 @@
 
 #define MAX_LINHA 4096
 #define MAX_TOKENS 8
+#define MAX_NOME 99
 
 /* Converte s em inteiro estrito: dígitos decimais apenas, sem lixo após o número. */
 static int parse_int(const char *s, long *out) {
@@ -72,6 +73,10 @@ int main(void) {
             } else if (abb_buscar(raiz, a) != NULL) {
                 printf("ERRO ATIVIDADE_EXISTE\n");
             } else {
+                if (strlen(tok[3]) >= sizeof(((Atividade *)0)->titulo)) {
+                    printf("ERRO PARAMETROS\\n");
+                    continue;
+                }
                 Atividade *atv = atividade_criar(a, c, tok[3]);
                 if (atv == NULL || !abb_inserir(&raiz, atv)) {
                     atividade_destruir(atv);
@@ -93,12 +98,18 @@ int main(void) {
                            fila_contem(&atv->espera, m)) {
                     printf("ERRO ALUNO_DUPLICADO\n");
                 } else if (atv->qtdInscritos < atv->capacidade) {
-                    lista_inserir_fim(&atv->inscritos, m, tok[3]);
+                    if (!lista_inserir_fim(&atv->inscritos, m, tok[3])) {
+                        printf("ERRO MEMORIA\\n");
+                        continue;
+                    }
                     atv->qtdInscritos++;
                     historico_registrar(&hist, "INSCRICAO", a, m);
                     printf("OK INSCRITO %d %d\n", a, m);
                 } else {
-                    fila_enfileirar(&atv->espera, m, tok[3]);
+                    if (!fila_enfileirar(&atv->espera, m, tok[3])) {
+                        printf("ERRO MEMORIA\\n");
+                        continue;
+                    }
                     atv->qtdEspera++;
                     historico_registrar(&hist, "ENTRADA_ESPERA", a, m);
                     printf("OK ESPERA %d %d %d\n", a, m, atv->qtdEspera);
@@ -121,7 +132,13 @@ int main(void) {
                     int m2;
                     char nome2[100];
                     if (fila_desenfileirar(&atv->espera, &m2, nome2)) {
-                        lista_inserir_fim(&atv->inscritos, m2, nome2);
+                        if (!lista_inserir_fim(&atv->inscritos, m2, nome2)) {
+                            /* Não perde o aluno: recoloca-o no início lógico da espera. */
+                            (void)fila_enfileirar(&atv->espera, m2, nome2);
+                            atv->qtdEspera++;
+                            printf("ERRO MEMORIA\\n");
+                            continue;
+                        }
                         atv->qtdInscritos++;
                         atv->qtdEspera--;
                         historico_registrar(&hist, "PROMOCAO", a, m2);
@@ -144,24 +161,32 @@ int main(void) {
                 Atividade *atv = abb_buscar(raiz, a);
                 if (atv == NULL) {
                     printf("ERRO ATIVIDADE_INEXISTENTE\n");
+                } else if (atv->capacidade > INT_MAX - d) {
+                    printf("ERRO PARAMETROS\\n");
                 } else {
-                    atv->capacidade += d;
-                    historico_registrar(&hist, "AUMENTO_CAPACIDADE", a, 0);
-
                     int *prom = atv->qtdEspera > 0
                                 ? malloc(sizeof(int) * (size_t)atv->qtdEspera)
                                 : NULL;
+                    if (atv->qtdEspera > 0 && prom == NULL) {
+                        printf("ERRO MEMORIA\\n");
+                        continue;
+                    }
+                    atv->capacidade += d;
+                    historico_registrar(&hist, "AUMENTO_CAPACIDADE", a, 0);
                     int k = 0;
                     while (atv->qtdInscritos < atv->capacidade) {
                         int m2;
                         char nome2[100];
                         if (!fila_desenfileirar(&atv->espera, &m2, nome2)) break;
-                        lista_inserir_fim(&atv->inscritos, m2, nome2);
+                        if (!lista_inserir_fim(&atv->inscritos, m2, nome2)) {
+                            (void)fila_enfileirar(&atv->espera, m2, nome2);
+                            atv->qtdEspera++;
+                            break;
+                        }
                         atv->qtdInscritos++;
                         atv->qtdEspera--;
                         historico_registrar(&hist, "PROMOCAO", a, m2);
-                        prom[k] = m2;
-                        k++;
+                        prom[k++] = m2;
                     }
                     printf("OK AUMENTAR %d %d %d\n", a, atv->capacidade, k);
                     for (int i = 0; i < k; i++) {
